@@ -14,7 +14,7 @@
 </script>
 
 <div class="book-card">
-	<a href={resolve(`/books/${book.id.replace('Books/', '')}`)} class="book-link">
+	<a href={resolve('/books/[id]', { id: book.id.replace('Books/', '') })} class="book-link">
 		<div class="book-cover">
 			<img src={bookCoverUrl} alt="Book cover for {book.title}" class="image-cover" />
 		</div>
@@ -24,7 +24,7 @@
 	</a>
 	{#if book.author}
 		<a
-			href={resolve(`/authors/${book.author.id.replace('Authors/', '')}`)}
+			href={resolve('/authors/[id]', { id: book.author.id.replace('Authors/', '') })}
 			class="book-author link-primary"
 		>
 			{book.author.firstName}

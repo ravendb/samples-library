@@ -5,7 +5,6 @@
 	import { getUserProfile, returnBook, type UserProfile } from '$lib/services/user';
 	import TipBox from '$lib/components/TipBox.svelte';
 	import { updateNotificationCount } from '$lib/stores/notifications';
-	import { idToLink } from '$lib/utils/links';
 
 	let userId = $state('');
 	let avatarUrl = $state('');
@@ -113,10 +112,12 @@
 				<h2 class="heading-section overdue-heading">Overdue Books</h2>
 				<ul class="card borrowed-list">
 					{#each overdueBooks as book (book.id)}
-						{@const link = idToLink(book.bookId)}
 						<li class="borrowed-item overdue-item">
-							{#if link}
-								<a href={resolve(link)} class="book-title book-title-link">
+							{#if book.bookId}
+								<a
+									href={resolve('/books/[id]', { id: book.bookId.replace('Books/', '') })}
+									class="book-title book-title-link"
+								>
 									{book.title}
 								</a>
 							{:else}
@@ -136,10 +137,12 @@
 				<h2 class="heading-section">Active Books</h2>
 				<ul class="card borrowed-list">
 					{#each activeBooks as book (book.id)}
-						{@const link = idToLink(book.bookId)}
 						<li class="borrowed-item">
-							{#if link}
-								<a href={resolve(link)} class="book-title book-title-link">
+							{#if book.bookId}
+								<a
+									href={resolve('/books/[id]', { id: book.bookId.replace('Books/', '') })}
+									class="book-title book-title-link"
+								>
 									{book.title}
 								</a>
 							{:else}

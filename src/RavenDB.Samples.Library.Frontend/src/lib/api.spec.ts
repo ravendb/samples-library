@@ -66,6 +66,7 @@ describe('api.ts', () => {
 			const mockResponse = { data: 'test' };
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => mockResponse
 			});
 
@@ -85,6 +86,7 @@ describe('api.ts', () => {
 		it('should merge custom headers with user header', async () => {
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => ({})
 			});
 
@@ -117,6 +119,7 @@ describe('api.ts', () => {
 		it('should pass through fetch options', async () => {
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => ({})
 			});
 

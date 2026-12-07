@@ -34,6 +34,7 @@ describe('user service', () => {
 
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => mockResponse
 			});
 
@@ -69,6 +70,7 @@ describe('user service', () => {
 
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => mockNotifications
 			});
 
@@ -93,6 +95,7 @@ describe('user service', () => {
 
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => mockNotifications
 			});
 
@@ -119,13 +122,15 @@ describe('user service', () => {
 
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => ({})
 			});
 
 			await deleteNotification(notificationId);
 
+			// deleteNotification normalizes the id by stripping the "Notifications/" prefix
 			expect(mockFetch).toHaveBeenCalledWith(
-				expect.stringContaining(`/api/user/notifications/${notificationId}`),
+				expect.stringContaining('/api/user/notifications/123'),
 				expect.objectContaining({
 					method: 'DELETE',
 					headers: expect.objectContaining({
@@ -151,6 +156,7 @@ describe('user service', () => {
 
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => ({})
 			});
 
@@ -172,6 +178,7 @@ describe('user service', () => {
 
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => ({})
 			});
 

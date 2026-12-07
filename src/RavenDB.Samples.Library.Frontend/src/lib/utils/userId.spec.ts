@@ -1,5 +1,21 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { getUserId, getUserIdWithInfo, getUserAvatarUrl } from './userId';
+
+// The node test environment has no localStorage; provide a Map-backed stub so the
+// persistence paths in userId.ts are exercised.
+const store = new Map<string, string>();
+vi.stubGlobal('localStorage', {
+	getItem: (key: string) => store.get(key) ?? null,
+	setItem: (key: string, value: string) => {
+		store.set(key, value);
+	},
+	removeItem: (key: string) => {
+		store.delete(key);
+	},
+	clear: () => {
+		store.clear();
+	}
+});
 
 describe('userId utils', () => {
 	beforeEach(() => {

@@ -2,4 +2,5 @@
 export { apiUrl, API_BASE_URL, callApi } from './api';
 export { getUserId, getUserAvatarUrl } from './utils/userId';
 export { searchBooksAndAuthors, type SearchResult } from './services/search';
-export { getUserProfile, type UserProfile, type Book } from './services/user';
+export { getUserProfile, type UserProfile } from './services/user';
+export { type Book } from './services/book';

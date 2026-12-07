@@ -43,6 +43,7 @@ describe('book service', () => {
 
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => mockResponse
 			});
 
@@ -75,6 +76,7 @@ describe('book service', () => {
 
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => mockResponse
 			});
 
@@ -96,6 +98,7 @@ describe('book service', () => {
 
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => mockResponse
 			});
 
@@ -117,6 +120,7 @@ describe('book service', () => {
 
 			mockFetch.mockResolvedValueOnce({
 				ok: true,
+				status: 200,
 				json: async () => mockResponse
 			});
 

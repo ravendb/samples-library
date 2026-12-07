@@ -1,5 +1,8 @@
 {
   "appHost": {
     "path": "RavenDB.Samples.Library.AppHost/RavenDB.Samples.Library.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.1"
   }
 }

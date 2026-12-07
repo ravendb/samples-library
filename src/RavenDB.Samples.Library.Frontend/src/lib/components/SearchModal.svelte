@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { searchBooksAndAuthors, type SearchResult } from '$lib/services/search';
 
 	let { isOpen = $bindable(false) }: { isOpen: boolean } = $props();
@@ -58,13 +58,17 @@
 			e.preventDefault();
 			if (selectedIndex >= 0 && selectedIndex < results.length) {
 				const selectedResult = results[selectedIndex];
-				window.location.href = resolveLink(selectedResult.link);
+				window.location.href = resultHref(selectedResult);
 			}
 		}
 	}
 
-	function resolveLink(link: string): string {
-		return `${base}${link}`;
+	// Build a typed route href from a search result (book or author).
+	function resultHref(result: SearchResult): string {
+		const id = result.id.slice(result.id.indexOf('/') + 1);
+		return result.type === 'author'
+			? resolve('/authors/[id]', { id })
+			: resolve('/books/[id]', { id });
 	}
 
 	$effect(() => {
@@ -124,9 +128,10 @@
 					<div class="search-loading">Searching...</div>
 				{:else if results.length > 0}
 					{#each results as result, index (result.id)}
-						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+						<!-- resultHref() already routes through resolve() -->
+						<!-- eslint-disable svelte/no-navigation-without-resolve -->
 						<a
-							href={resolveLink(result.link)}
+							href={resultHref(result)}
 							class="search-result-item"
 							class:selected={index === selectedIndex}
 							onclick={close}
@@ -137,6 +142,7 @@
 								<span class="result-type">{result.type}</span>
 							</div>
 						</a>
+						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					{/each}
 				{:else if query.trim()}
 					<div class="search-no-results">No results found for "{query}"</div>

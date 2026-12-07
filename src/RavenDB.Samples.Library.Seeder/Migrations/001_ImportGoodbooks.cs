@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using CsvHelper;
-using CsvHelper.Configuration;
 using Microsoft.Extensions.Logging;
 using Raven.Client.Documents.BulkInsert;
 using Raven.Client.Documents.Operations;
@@ -22,19 +20,34 @@ public sealed class ImportGoodBooks : Migration
         var name = asm.GetManifestResourceNames().Single(name => name.Contains("books_enriched.csv"));
         using var stream = asm.GetManifestResourceStream(name);
 
-        var csvConfiguration = new CsvConfiguration(CultureInfo.InvariantCulture)
+        var csvOptions = new CsvReaderOptions
         {
-            BadDataFound = null,
-            MissingFieldFound = null,
-            TrimOptions = TrimOptions.Trim
+            // CsvHelper 34 recovers from bad quoting and returns "" for missing fields by
+            // default, matching the old BadDataFound = null / MissingFieldFound = null settings.
+            TrimWhitespace = true
         };
-        
+
         using var reader = new StreamReader(stream!);
-        using var csv = new CsvReader(reader, csvConfiguration);
-        
-        if (!csv.Read() || !csv.ReadHeader())
+        using var csv = CsvReader.Create(reader, csvOptions);
+
+        // Resolving the column indices reads the header row.
+        int goodreadsBookIdColumn, workIdColumn, descriptionColumn, isbnColumn, authorsColumn,
+            titleColumn, languageCodeColumn, imageUrlColumn, smallImageUrlColumn;
+        try
         {
-            throw new InvalidOperationException("The GoodBooks dataset does not contain a header row.");
+            goodreadsBookIdColumn = csv.GetFieldIndex("goodreads_book_id");
+            workIdColumn = csv.GetFieldIndex("work_id");
+            descriptionColumn = csv.GetFieldIndex("description");
+            isbnColumn = csv.GetFieldIndex("isbn");
+            authorsColumn = csv.GetFieldIndex("authors");
+            titleColumn = csv.GetFieldIndex("title");
+            languageCodeColumn = csv.GetFieldIndex("language_code");
+            imageUrlColumn = csv.GetFieldIndex("image_url");
+            smallImageUrlColumn = csv.GetFieldIndex("small_image_url");
+        }
+        catch (KeyNotFoundException ex)
+        {
+            throw new InvalidOperationException("The GoodBooks dataset does not contain the expected header row.", ex);
         }
         
         var authorsByName = new Dictionary<string, Author>(StringComparer.OrdinalIgnoreCase);
@@ -55,15 +68,15 @@ public sealed class ImportGoodBooks : Migration
 
         while (csv.Read())
         {
-            var goodreadsBookId = csv.GetField<long>("goodreads_book_id");
-            var workId = csv.GetField<long>("work_id");
-            var description = csv.GetField<string>("description");
-            var isbn = csv.GetField("isbn");
-            var authorsRaw = csv.GetField("authors");
-            var title = csv.GetField("title");
-            var languageCode = csv.GetField("language_code");
-            var imageUrl = csv.GetField("image_url");
-            var smallImageUrl = csv.GetField("small_image_url");
+            var goodreadsBookId = csv.Parse<long>(goodreadsBookIdColumn);
+            var workId = csv.Parse<long>(workIdColumn);
+            var description = csv.GetString(descriptionColumn);
+            var isbn = csv.GetString(isbnColumn);
+            var authorsRaw = csv.GetString(authorsColumn);
+            var title = csv.GetString(titleColumn);
+            var languageCode = csv.GetString(languageCodeColumn);
+            var imageUrl = csv.GetString(imageUrlColumn);
+            var smallImageUrl = csv.GetString(smallImageUrlColumn);
         
             var authorFullName = ExtractPrimaryAuthor(authorsRaw);
             var author = GetOrCreateAuthor(authorFullName, authorsByName, collections.authors, ref nextAuthorId, bulkInsert);

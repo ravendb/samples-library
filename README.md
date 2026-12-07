@@ -40,9 +40,11 @@ If you want to run the application locally, please follow the steps:
 
 1. Check out the GIT repository
 1. Install prerequisites:
-   1. [.NET 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+   1. [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
    1. [Aspire.dev](https://aspire.dev/get-started/install-cli/)
-   2. [nodejs](https://nodejs.org)
+   1. [Node.js 22+](https://nodejs.org)
+
+   > The repository pins the .NET SDK to the 10.x band via `global.json`. .NET 10 is required: the Azure Functions host runs on the `net8.0` runtime and cannot load the `Microsoft.Extensions.Options 10.0.0` assembly that a .NET 11 build pulls into its extension bundle.
 1. Request a [dev license](https://ravendb.net/license/request/dev-ai-agent-inside)
 1. Get the app running by opening `/src/RavenDB.Samples.Library.sln` and starting the `Aspire` `AppHost` project
 1. When prompted, provide the dev license as the `ravendb-license` parameter (formatted as JSON)

@@ -112,17 +112,20 @@
 							<p class="meta-row">
 								<span class="meta-label">Author:</span>
 								<a
-									href={resolve(`/authors/${book.author.id.replace('Authors/', '')}`)}
-									class="link-primary">{book.author.firstName} {book.author.lastName}</a
+									href={resolve('/authors/[id]', { id: book.author.id.replace('Authors/', '') })}
+									class="link-primary"
 								>
+									{book.author.firstName}
+									{book.author.lastName}
+								</a>
 							</p>
 						{/if}
 						{#if book.availability}
 							<p class="meta-row">
 								<span class="meta-label">Availability:</span>
-								<span class="meta-value"
-									>{book.availability.available} of {book.availability.total} available</span
-								>
+								<span class="meta-value">
+									{book.availability.available} of {book.availability.total} available
+								</span>
 							</p>
 							{#if book.availability.available > 0}
 								<button class="btn-borrow" onclick={handleBorrow} disabled={isBorrowing}>

@@ -10,7 +10,7 @@
 		updateNotificationCount
 	} from '$lib/stores/notifications';
 	import { getUserProfile } from '$lib/services/user';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
 	let userId = $state('');
 	let avatarUrl = $state('');
@@ -50,7 +50,7 @@
 
 	// Update notification count on initial load and page navigation
 	$effect(() => {
-		void $page;
+		void page.url;
 		void updateNotificationCount();
 	});
 

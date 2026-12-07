@@ -100,9 +100,9 @@
 		<div class="powered-text">
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 			Powered by
-			<a href="https://ravendb.net" class="ravendb-link" target="_blank" rel="noopener noreferrer"
-				>RavenDB</a
-			>
+			<a href="https://ravendb.net" class="ravendb-link" target="_blank" rel="noopener noreferrer">
+				RavenDB
+			</a>
 		</div>
 		{#if isMobile}
 			<button class="toggle-resources" onclick={toggleResources} aria-label="Toggle resources">

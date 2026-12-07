@@ -1,9 +1,8 @@
 <script lang="ts">
-	import { base } from '$app/paths';
 	import { onMount, onDestroy } from 'svelte';
 	import { getNotifications, deleteNotification, type Notification } from '$lib/services/user';
 	import TipBox from '$lib/components/TipBox.svelte';
-	import { idToLink } from '$lib/utils/links';
+	import { resolve } from '$app/paths';
 	import { updateNotificationCount } from '$lib/stores/notifications';
 
 	let notifications = $state<Notification[]>([]);
@@ -11,8 +10,18 @@
 	let error = $state<string | null>(null);
 	let refreshInterval: ReturnType<typeof setInterval> | null = null;
 
-	function resolveLink(link: string): string {
-		return `${base}${link}`;
+	// Build a typed route href for a referenced item (book or author); null if not linkable.
+	function itemHref(itemId: string): string | null {
+		const slash = itemId.indexOf('/');
+		const id = itemId.slice(slash + 1);
+		switch (itemId.slice(0, slash)) {
+			case 'Books':
+				return resolve('/books/[id]', { id });
+			case 'Authors':
+				return resolve('/authors/[id]', { id });
+			default:
+				return null;
+		}
 	}
 
 	async function loadNotifications() {
@@ -74,10 +83,11 @@
 								<div class="notification-content">
 									<span class="notification-text">{notification.text}</span>
 									{#if notification.referencedItemId}
-										{@const link = idToLink(notification.referencedItemId)}
+										{@const link = itemHref(notification.referencedItemId)}
 										{#if link}
+											<!-- itemHref() already routes through resolve() -->
 											<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-											<a href={resolveLink(link)} class="notification-link">View →</a>
+											<a href={link} class="notification-link">View →</a>
 										{/if}
 									{/if}
 								</div>

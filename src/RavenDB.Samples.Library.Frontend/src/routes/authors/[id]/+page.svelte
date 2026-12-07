@@ -95,7 +95,10 @@
 				<h2 class="heading-section">Books</h2>
 				<div class="books-list">
 					{#each author.books as book (book.id)}
-						<a href={resolve(`/books/${book.id.replace('Books/', '')}`)} class="book-item">
+						<a
+							href={resolve('/books/[id]', { id: book.id.replace('Books/', '') })}
+							class="book-item"
+						>
 							<div class="book-cover-small">
 								<img
 									src={getBookCoverUrl(book.id)}

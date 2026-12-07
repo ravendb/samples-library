@@ -1,11 +1,11 @@
-import { page } from '@vitest/browser/context';
+import { page } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import TipBox from './TipBox.svelte';
 
 describe('TipBox.svelte', () => {
 	it('should render both sections when both texts are provided', async () => {
-		render(TipBox, {
+		await render(TipBox, {
 			props: {
 				contextText: 'This is context text',
 				ravendbText: 'This is RavenDB text'
@@ -20,7 +20,7 @@ describe('TipBox.svelte', () => {
 	});
 
 	it('should render only context section when only contextText is provided', async () => {
-		render(TipBox, {
+		await render(TipBox, {
 			props: {
 				contextText: 'This is context text'
 			}
@@ -34,7 +34,7 @@ describe('TipBox.svelte', () => {
 	});
 
 	it('should render only RavenDB section when only ravendbText is provided', async () => {
-		render(TipBox, {
+		await render(TipBox, {
 			props: {
 				ravendbText: 'This is RavenDB text'
 			}
@@ -48,7 +48,7 @@ describe('TipBox.svelte', () => {
 	});
 
 	it('should not render anything when both texts are missing', async () => {
-		const { container } = render(TipBox, {
+		const { container } = await render(TipBox, {
 			props: {}
 		});
 
@@ -56,7 +56,7 @@ describe('TipBox.svelte', () => {
 	});
 
 	it('should render inline code with backticks', async () => {
-		const { container } = render(TipBox, {
+		const { container } = await render(TipBox, {
 			props: {
 				contextText: 'Use the `Book` model to represent books'
 			}
@@ -68,7 +68,7 @@ describe('TipBox.svelte', () => {
 	});
 
 	it('should render links with markdown syntax', async () => {
-		const { container } = render(TipBox, {
+		const { container } = await render(TipBox, {
 			props: {
 				ravendbText: 'Check out [RavenDB documentation](https://ravendb.net/docs) for more info'
 			}
@@ -81,7 +81,7 @@ describe('TipBox.svelte', () => {
 	});
 
 	it('should render both inline code and links in same text', async () => {
-		const { container } = render(TipBox, {
+		const { container } = await render(TipBox, {
 			props: {
 				contextText:
 					'Use the `Session.Load()` method. Learn more at [docs](https://ravendb.net/docs)'
@@ -98,7 +98,7 @@ describe('TipBox.svelte', () => {
 	});
 
 	it('should sanitize potentially harmful HTML', async () => {
-		const { container } = render(TipBox, {
+		const { container } = await render(TipBox, {
 			props: {
 				contextText: 'This is <script>alert("xss")</script> safe text'
 			}
@@ -109,7 +109,7 @@ describe('TipBox.svelte', () => {
 	});
 
 	it('should render plain text without markdown', async () => {
-		const { container } = render(TipBox, {
+		const { container } = await render(TipBox, {
 			props: {
 				contextText: 'This is plain text'
 			}
